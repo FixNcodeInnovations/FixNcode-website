@@ -6,6 +6,7 @@
 .mastfoot .office { font-size: .9rem; }
 .office p { max-width: 47ch; }
 .office .text-link { margin-top: .35rem; }
+.office small { display: block; margin-top: .35rem; max-width: 48ch; font-size: .875rem; line-height: 1.45; }
 .contact-list .office { grid-column: 1 / -1; }
 .repair-hero .hero-grid { max-width: 90rem; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 4vw; padding-block: clamp(2rem, 4vw, 4.75rem); }
 .repair-hero h1 { font-size: clamp(3.1rem, 5.4vw, 5.6rem); line-height: .99; }
@@ -20,7 +21,7 @@
 .photo-viewer button { display: block; margin-left: auto; cursor: pointer; border: 0; min-height: 48px; }
 body:has(.photo-viewer[open]) { overflow: hidden; }
 .workshop-image img { object-fit: cover; }
-.workshop-image img[src*="microscope"], .workshop-image img[src*="component"] { object-fit: contain; background: var(--ink); }
+.workshop-image img[src*="microscope"] { object-position: 50% 40%; }
 .workshop figcaption { display: flex; gap: .5rem; align-items: center; padding-top: .85rem; }
 .workshop figcaption div { margin-right: auto; display: grid; gap: .25rem; line-height: 1.2; }
 .workshop figcaption span { font: bold .8rem/1.2 monospace; color: var(--accent); letter-spacing: .08em; }
@@ -47,6 +48,14 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 .bench-demo { max-width: 44rem; margin: 2rem auto; }
 .editorial-photo[data-photo="microscope"] img { object-position: 50% 40%; }
 .editorial-photo[data-photo="auto-level"] img { object-position: 50% 68%; }
+@media (min-width: 1001px) {
+  .repair-hero h1 { font-size: min(4.55vw, 4.5rem); line-height: 1.04; }
+  .contact-intro .editorial-photo { aspect-ratio: 4/3; }
+  .prices dl div { gap: 1.5rem; }
+  .prices dd { white-space: nowrap; }
+  .mastfoot .footer-inner { flex-wrap: wrap; gap: 1.5rem; }
+  .visit-band .office a, .visit-band a[href^="tel"] { display: inline-flex; align-items: center; min-height: 44px; }
+}
 @media (min-width:761px) and (max-width:1000px) {
   .nav nav { gap: .9rem; }
   .nav nav a { font-size: .875rem; }
@@ -59,8 +68,6 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-width:760px) {
   .company-logo img { width: min(43vw, 11rem); max-width: 100%; }
   .masthead .company-logo { min-width: 0; justify-self: start; }
-  .workshop-image img[src*="microscope"], .workshop-image img[src*="component"] { object-fit: cover; }
-  .workshop-image img[src*="microscope"] { object-position: 50% 40%; }
   .office .text-link, .visit-band a[href^="tel"] { display: inline-flex; align-items: center; min-height: 48px; }
   .repair-hero .hero-grid { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
   .repair-hero h1 { font-size: clamp(2.5rem, 10.7vw, 4.8rem); }

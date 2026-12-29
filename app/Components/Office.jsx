@@ -7,6 +7,7 @@ export default function Office() {
       <a className="text-link" href={company.mapUrl} target="_blank" rel="noreferrer">
         Get directions on Google Maps ↗
       </a>
+      <small>Maps may show the Falls Estate library. Our workshop is next door.</small>
     </div>
   );
 }
