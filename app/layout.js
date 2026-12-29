@@ -6,6 +6,8 @@ import BackToTop from "./Components/BackToTop";
 import WhatsAppButton from "./Components/WhatsAppButton";
 import Footer from "./Components/Footer";
 
+const siteUrl = "https://fixncodeinnovations.online";
+
 export const metadata = {
   title: "FixNCode Innovations | Survey Repairs & Calibration in Lilongwe",
   description:
@@ -24,7 +26,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://fix-ncode-website.vercel.app",
+    url: siteUrl,
     siteName: "FixNCode Innovations",
     title: "FixNCode Innovations | Survey Repairs & Calibration in Lilongwe",
     description:
@@ -38,7 +40,7 @@ export const metadata = {
     images: ["/photos/auto-level.jpg"],
     creator: "@FixNcodeMW",
   },
-  metadataBase: new URL("https://fix-ncode-website.vercel.app"),
+  metadataBase: new URL(siteUrl),
 };
 
 export default function RootLayout({ children }) {
@@ -52,8 +54,8 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               name: "FixNCode Innovations",
-              url: "https://fix-ncode-website.vercel.app",
-              logo: "https://fix-ncode-website.vercel.app/fixncode.svg",
+              url: siteUrl,
+              logo: siteUrl + "/fixncode.svg",
               description:
                 "Survey equipment repair and calibration in Lilongwe, Malawi. We service total stations, auto levels and GPS/GNSS receivers and also offer software development.",
               geo: { "@type": "GeoCoordinates", ...workshopPin },

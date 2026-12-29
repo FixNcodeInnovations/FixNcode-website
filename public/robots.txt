@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://fix-ncode-website.vercel.app/sitemap.xml
+Sitemap: https://fixncodeinnovations.online/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1

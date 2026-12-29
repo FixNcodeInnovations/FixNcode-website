@@ -4,6 +4,18 @@ import { notFound } from "next/navigation";
 import TeamPortrait from "@/app/Components/TeamPortrait";
 import { team } from "@/assets/assets";
 
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const index = Number(id);
+  const member = /^\d+$/.test(id) ? team[index] : undefined;
+  if (!member) return {};
+
+  return {
+    title: member.name + " | FixNCode Innovations",
+    alternates: { canonical: "/meet-our-team/" + index },
+  };
+}
+
 const memberDescriptions = [
   "Sydney is a visionary leader and expert developer with a passion for building robust, scalable solutions. With years of experience in both software and surveying, he brings a unique perspective to every project. As our CEO and Lead Developer, he oversees all technical operations and ensures the highest quality standards in our deliverables.",
   "Edward is a technology enthusiast and senior developer with deep expertise in full-stack development, machine learning, and cybersecurity. He is known for his innovative approach and dedication to quality. As our CTO, he leads our technical strategy and mentors the development team.",
