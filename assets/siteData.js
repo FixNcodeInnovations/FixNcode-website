@@ -1,12 +1,15 @@
 const whatsappInquiry =
   "Hi FixNCode! I'm interested in your services. What details do you need from me to prepare a quote?";
 
+export const workshopPin = { latitude: -13.99826389, longitude: 33.78084722 };
+
 export const company = {
   name: "FixNCode Innovations",
-  tagline: "Innovating Digital Solutions",
+  tagline: "Survey equipment repairs and calibration",
   description:
     "FixNCode is a software development company that specializes in creating innovative solutions for businesses. We offer web development, mobile apps, IT consulting, survey equipment repairs, graphic design, and more.",
-  location: "Lilongwe, Airwing, Malawi",
+  location: "Behind Simama Hotel, next to the National Library, Lilongwe, Malawi",
+  mapUrl: `https://www.google.com/maps/dir/?api=1&destination=${workshopPin.latitude},${workshopPin.longitude}`,
   phone: "+265-993-698-100",
   phoneRaw: "265993698100",
   email: "fixncodeinnovations@gmail.com",
@@ -103,7 +106,7 @@ export const stats = [
   { id: "services", eyebrow: "Service breadth", label: "Services offered", value: "12+", description: "End-to-end digital and engineering solutions" },
   { id: "projects", eyebrow: "Project delivery", label: "Projects", value: "7+", description: "Delivered platforms and client solutions" },
   { id: "team", eyebrow: "Expert team", label: "Specialists", value: "5", description: "Developers, engineers, and IT professionals" },
-  { id: "location", eyebrow: "Based in Malawi", label: "Headquarters", value: "LW", description: "Lilongwe, Airwing — serving clients nationwide" },
+  { id: "location", eyebrow: "Based in Malawi", label: "Headquarters", value: "LW", description: "Behind Simama Hotel, next to the National Library, Lilongwe" },
   { id: "platforms", eyebrow: "Live platforms", label: "Deployments", value: "3", description: "Production websites and survey tools online" },
   { id: "support", eyebrow: "Client commitment", label: "Support", value: "100%", description: "Dedicated follow-through on every engagement" },
 ];
@@ -250,11 +253,11 @@ export const serviceInquiries = {
 };
 
 export const contactServiceOptions = [
+  { value: "survey-repairs", label: "Survey repairs & calibration" },
   { value: "software", label: "Software Development" },
   { value: "hardware", label: "Hardware & IT Support" },
   { value: "web-development", label: "Web Development" },
   { value: "mobile-apps", label: "Mobile Apps" },
-  { value: "survey-repairs", label: "Survey Equipment Repairs" },
   { value: "automotive", label: "NSSC Automotive" },
   { value: "graphic-design", label: "Graphic Design" },
   { value: "cloud-solutions", label: "Cloud Solutions" },

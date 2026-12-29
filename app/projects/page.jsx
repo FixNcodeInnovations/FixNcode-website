@@ -12,11 +12,26 @@ export default function Projects() {
   const ongoing = projects.filter(project => project.status === "In Progress");
   return (
     <>
-      <PageIntro photo="574071" label="Projects" title="Selected" accent="work.">
-        <p>Explore the tools and websites we’ve built for surveyors, from field data collection to online reporting.</p>
-        <Link className="text-link" href="/services/software">Explore software development ↗</Link>
+      <PageIntro photo="cases" label="Projects" title="Selected" accent="work.">
+        <p>See what happens at our repair bench, then explore the software we’ve built for survey teams.</p>
+        <Link className="text-link" href="/services/survey-equipment">Repairs and calibration ↗</Link>
       </PageIntro>
+      <section className="wrap section bench-projects">
+        <h2>Inside the <em>workshop.</em></h2>
+        <div className="bench-grid">
+          {[
+            ["auto-level", "Auto level disassembly"],
+            ["component", "Instrument components"],
+            ["microscope", "Circuit board inspection"],
+          ].map(([photo, title]) => (
+            <a key={photo} href={"/photos/" + photo + ".jpg"} target="_blank" rel="noreferrer">
+              <Photo id={photo} /><strong>{title} ↗</strong>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="wrap showcase" aria-label="Completed projects">
+        <h2>Software <em>projects.</em></h2>
         {published.map((project, index) => (
           <article className="case" key={project.title}>
             <a className="case-image" href={assets[project.imageKey].src} target="_blank" rel="noreferrer" aria-label={"Open " + project.title + " screenshot in a new tab"}>
@@ -42,7 +57,7 @@ export default function Projects() {
       </section>
       <section className="work section">
         <div className="wrap split">
-          <header><h2>In <em>progress.</em></h2><Photo id="3861969" /></header>
+          <header><h2>In <em>progress.</em></h2><Photo id="546819" /></header>
           <div className="rows">
             {ongoing.map(project => (
               <details key={project.title}>

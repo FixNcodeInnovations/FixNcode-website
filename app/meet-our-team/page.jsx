@@ -8,8 +8,8 @@ export const metadata = { alternates: { canonical: "/meet-our-team" }, title: "O
 export default function TeamPage() {
   return (
     <>
-      <PageIntro photo="3183197" label="FixNCode Innovations" title="Meet the" accent="team.">
-        <p>Meet the developers, engineers and technicians who build software and repair equipment in Lilongwe.</p>
+      <PageIntro photo="microscope" label="FixNCode Innovations" title="Meet the" accent="team.">
+        <p>Meet the technicians, engineers and developers behind our survey repairs, calibration and software services.</p>
         <Link className="text-link" href="/contact">Contact the team ↗</Link>
       </PageIntro>
       <section className="wrap section people directory" aria-label="Team members">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageIntro from "../Components/PageIntro";
-import Photo from "../Components/Photo";
+import TeamPortrait from "../Components/TeamPortrait";
+import { team } from "@/assets/assets";
 import { faqs } from "@/assets/servicePages";
 
 export const metadata = { title: "About | FixNCode Innovations", alternates: { canonical: "/about" } };
@@ -8,12 +9,16 @@ export const metadata = { title: "About | FixNCode Innovations", alternates: { c
 export default function About() {
   return (
     <>
-      <PageIntro photo="7688336" label="About FixNCode" title="Based in" accent="Lilongwe.">
-        <p>We’re a team of developers, designers and repair technicians in Airwing, Malawi. We work with local clients and take on software projects remotely.</p>
+      <PageIntro photo="auto-level" label="About FixNCode" title="Based in" accent="Lilongwe.">
+        <p>We repair and calibrate survey instruments behind Simama Hotel, next to the National Library in Lilongwe. Our team also builds software for fieldwork and reporting.</p>
         <Link href="/meet-our-team" className="text-link">Meet the team ↗</Link>
       </PageIntro>
       <section className="wrap section about-story reveal">
-        <Photo id="3912981" />
+        <Link className="bench-member" href="/meet-our-team/4">
+          <TeamPortrait member={team[4]} />
+          <strong>{team[4].name} ↗</strong>
+          <p>{team[4].role}</p>
+        </Link>
         <div>
           <div className="label">Our work</div>
           <h2>From the field<br />to the <em>office.</em></h2>

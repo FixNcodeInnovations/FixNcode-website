@@ -251,7 +251,7 @@ const ContactUs = () => {
                 </motion.div>
                 <div>
                   <h4 className="font-semibold text-gray-800 mb-1">Location</h4>
-                  <p className="text-gray-600">Lilongwe, Airwing, Malawi</p>
+                  <p className="text-gray-600">Behind Simama Hotel, next to the National Library, Lilongwe, Malawi</p>
                 </div>
               </motion.div>
 

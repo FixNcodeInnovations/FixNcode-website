@@ -2,8 +2,8 @@ import Photo, { servicePhotos } from "./Photo";
 import Link from "next/link";
 
 const services = [
+  { slug: "survey-equipment", title: "Survey repairs & calibration", description: "Diagnostics, repairs and calibration for total stations, GNSS receivers and levels." },
   { slug: "software", title: "Software development", description: "Websites, mobile apps and tools that fit the way your team works." },
-  { slug: "survey-equipment", title: "Survey equipment", description: "Diagnostics, repairs and calibration for total stations, GNSS receivers and levels." },
   { slug: "hardware", title: "Hardware & IT support", description: "Device repairs and practical IT support for people and businesses." },
   { slug: "graphic-design", title: "Graphic design", description: "Visual identities, print materials and interfaces with a clear purpose." },
   { slug: "automotive", title: "NSSC Automotive", description: "See the vehicle services available through NSSC Automotive." },

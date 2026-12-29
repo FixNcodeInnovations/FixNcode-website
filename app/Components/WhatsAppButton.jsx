@@ -1,11 +1,12 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { company, serviceInquiries } from "@/assets/siteData";
 
 export default function WhatsAppButton() {
   const { slug } = useParams();
-  const service = slug === "survey-equipment" ? "survey-repairs" : slug;
+  const path = usePathname();
+  const service = path === "/" || slug === "survey-equipment" ? "survey-repairs" : slug;
   const link = new URL(company.social.whatsapp);
   if (Object.hasOwn(serviceInquiries, service)) {
     link.searchParams.set("text", serviceInquiries[service]);

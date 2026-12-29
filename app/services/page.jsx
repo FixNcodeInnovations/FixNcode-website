@@ -8,8 +8,8 @@ export default function Services() {
   return (
     <>
       <PageIntro label="Services" title="What we" accent="do.">
-        <p>Choose a service to see the equipment we repair, the software we build and the support we offer.</p>
-        <Link className="text-link" href="/contact">Discuss a job ↗</Link>
+        <p>Our workshop repairs and calibrates survey instruments. We also build apps, repair hardware and provide IT and design services.</p>
+        <Link className="text-link" href="/services/survey-equipment">Explore repairs ↗</Link>
       </PageIntro>
       <section className="wrap catalogue" aria-label="Our services">
         <ServiceList />

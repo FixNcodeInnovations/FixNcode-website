@@ -50,7 +50,7 @@ export const servicePages = {
   },
   "survey-equipment": {
     slug: "survey-equipment",
-    title: "Survey Equipment Repairs",
+    title: "Survey repairs & calibration",
     eyebrow: "Specialized engineering",
     headline: "Precision survey equipment restoration",
     description:
@@ -177,14 +177,14 @@ export const homepageServices = [
 export const faqs = [
   {
     question: "What services does FixNCode Innovations offer?",
-    answer: "We offer software development, hardware repair, survey equipment restoration, graphic design, automotive services, cloud solutions, and IT consulting — all from our base in Lilongwe, Malawi.",
+    answer: "We repair and calibrate survey equipment. We also offer software development, IT support, graphic design and automotive services.",
   },
   {
     question: "How do I get started on a project?",
     answer: "Contact us via the form on this site, email fixncodeinnovations@gmail.com, or call +265-993-698-100. We respond within one business day.",
   },
   {
-    question: "Do you repair survey equipment on-site?",
+    question: "Which instruments do you service?",
     answer: "Yes. We provide complete diagnostics, calibration, and repair for total stations, GPS/GNSS receivers, levels, and accessories.",
   },
   {
@@ -193,7 +193,7 @@ export const faqs = [
   },
   {
     question: "Where are you located?",
-    answer: "We are based in Lilongwe, Airwing, Malawi, and serve clients nationwide and internationally for software projects.",
+    answer: "Our workshop is behind Simama Hotel, next to the National Library in Lilongwe, Malawi.",
   },
 ];
 

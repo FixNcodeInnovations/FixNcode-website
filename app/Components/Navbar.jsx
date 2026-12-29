@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Brand from "./Brand";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -43,9 +44,7 @@ export default function Navbar() {
     }}>
       <a className="skip" href="#main">Skip to content</a>
       <div className="wrap nav">
-        <Link href="/" className="wordmark" aria-label="FixNCode Innovations home">
-          <i aria-hidden="true" />Fix<span>N</span>Code<span>.</span>
-        </Link>
+        <Brand />
         <button type="button" className="menu-toggle" ref={toggle}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} aria-controls="main-nav"
@@ -53,7 +52,8 @@ export default function Navbar() {
           <span /><span /><span />
         </button>
         <nav id="main-nav" aria-label="Main navigation">
-          <Link href="/services" aria-current={path === "/services" ? "page" : path.startsWith("/services/") ? "location" : undefined}>Services</Link>
+          <Link href="/services/survey-equipment" aria-current={path === "/services/survey-equipment" ? "page" : undefined}>Repairs</Link>
+          <Link href="/services" aria-current={path === "/services" ? "page" : path !== "/services/survey-equipment" && path.startsWith("/services/") ? "location" : undefined}>Services</Link>
           <Link href="/projects" aria-current={path === "/projects" ? "page" : path.startsWith("/projects/") ? "location" : undefined}>Projects</Link>
           <Link href="/about" aria-current={path === "/about" ? "page" : path.startsWith("/about/") ? "location" : undefined}>About</Link>
           <Link href="/meet-our-team" aria-current={path === "/meet-our-team" ? "page" : path.startsWith("/meet-our-team/") ? "location" : undefined}>Team</Link>

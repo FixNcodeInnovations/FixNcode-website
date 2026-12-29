@@ -1,3 +1,5 @@
+import RepairPrices from "./RepairPrices";
+import Instrument from "./Instrument";
 import Photo, { servicePhotos } from "./Photo";
 import PageIntro from "@/app/Components/PageIntro";
 import Image from "next/image";
@@ -20,9 +22,12 @@ export default function ServicePageLayout({ page }) {
         </ul>
       </section>
       {page.slug === "survey-equipment" && (
+        <>
+        <RepairPrices />
         <section className="work section">
           <div className="wrap">
             <h2>At the <em>repair bench.</em></h2>
+            <div className="bench-demo"><Instrument /></div>
             <div className="gallery repair-gallery">
               {["1", "2", "3", "4"].map((number) => (
                 <figure key={number}><Image src={`/${number}.jpg`} alt="Survey equipment and tools on the repair bench" fill sizes="(max-width: 560px) 90vw, 45vw" /></figure>
@@ -30,6 +35,7 @@ export default function ServicePageLayout({ page }) {
             </div>
           </div>
         </section>
+        </>
       )}
       <section className="wrap section split">
         <h2>How we <em>help.</em></h2>

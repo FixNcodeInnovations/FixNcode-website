@@ -1,5 +1,6 @@
 "use client";
 
+import Office from "./Office";
 import Photo from "./Photo";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -133,12 +134,12 @@ export default function ContactSection() {
         <header className="contact-intro">
           <div className="label">Contact</div>
           <h1>Talk to <em>us.</em></h1>
-          <p>Tell us what you’d like to build or repair. For equipment inquiries, include the model and the fault you’ve noticed.</p>
-          <Photo id="3184465" />
+          <p>For repairs or calibration, tell us the instrument model and what you’ve noticed. You can also ask about software, IT support or design.</p>
+          <Photo id="cases" />
           <div className="contact-list">
             <a href={`mailto:${company.email}`}>{company.email}</a>
             <a href={`tel:+${company.phoneRaw}`}>{company.phone}</a>
-            <p>Airwing, Lilongwe, Malawi</p>
+            <Office />
             <p>{company.hours.weekdays}</p>
             <a href={company.social.whatsapp}>Message us on WhatsApp ↗</a>
           </div>
