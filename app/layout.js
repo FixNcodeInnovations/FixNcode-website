@@ -1,7 +1,11 @@
 import "./globals.css";
+import Navbar from "./Components/Navbar";
+import BackToTop from "./Components/BackToTop";
+import WhatsAppButton from "./Components/WhatsAppButton";
+import Footer from "./Components/Footer";
 
 export const metadata = {
-  title: "FixNCode Innovations - Innovating Digital Solutions",
+  title: "FixNCode Innovations | Software & Survey Equipment Repair",
   description:
     "FixNCode is a software development company specializing in web development, mobile apps, IT consulting, survey equipment repairs, and graphic design in Lilongwe, Malawi.",
   keywords:
@@ -20,31 +24,25 @@ export const metadata = {
     locale: "en_US",
     url: "https://www.fixncodeinnovations.com",
     siteName: "FixNCode Innovations",
-    title: "FixNCode Innovations - Innovating Digital Solutions",
+    title: "FixNCode Innovations | Software & Survey Equipment Repair",
     description:
       "Custom software, mobile apps, cloud solutions, survey equipment repairs, and IT services from Lilongwe, Malawi.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "FixNCode Innovations" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FixNCode Innovations - Innovating Digital Solutions",
+    title: "FixNCode Innovations | Software & Survey Equipment Repair",
     description: "Custom software, mobile apps, and IT services from Lilongwe, Malawi.",
     images: ["/og-image.png"],
     creator: "@FixNcodeMW",
   },
-  alternates: { canonical: "https://www.fixncodeinnovations.com" },
+  metadataBase: new URL("https://www.fixncodeinnovations.com"),
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -78,7 +76,13 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body>
+        <Navbar />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
+        <WhatsAppButton />
+        <BackToTop />
+      </body>
     </html>
   );
 }

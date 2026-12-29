@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${page.title} | FixNCode Innovations`,
     description: page.description,
+    alternates: { canonical: "/services/" + slug },
   };
 }
 

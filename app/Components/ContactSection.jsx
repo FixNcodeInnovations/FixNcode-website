@@ -1,196 +1,173 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { company, contactServiceOptions } from "@/assets/siteData";
-import { motion } from "motion/react";
+import Photo from "./Photo";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { company, contactServiceOptions, serviceInquiries } from "@/assets/siteData";
 
-const ContactSection = () => {
-  const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
-  });
+function validateInquiry(form) {
+  const message = form.elements.namedItem("message");
+  message.setCustomValidity(message.value.trim() ? "" : "Please enter a message.");
+  return form.reportValidity();
+}
+
+function openWhatsApp(event) {
+  const form = event.currentTarget.form;
+  if (!validateInquiry(form)) return;
+
+  const { name, email, phone, service, message } = Object.fromEntries(new FormData(form));
+  const selected = contactServiceOptions.find(option => option.value === service);
+  const details = [
+    `Name: ${name.trim()}`,
+    `Email: ${email.trim()}`,
+    phone.trim() && `Phone: ${phone.trim()}`,
+    selected && `Service: ${selected.label}`,
+  ].filter(Boolean);
+  const link = new URL(company.social.whatsapp);
+  link.searchParams.set("text", `${message.trim()}\n\n${details.join("\n")}`);
+  window.open(link.href, "_blank", "noopener,noreferrer");
+}
+
+function InquiryFields({ initialService = "" }) {
+  const [service, setService] = useState(initialService);
+  const [drafts, setDrafts] = useState({});
+  const message = drafts[service] ?? serviceInquiries[service] ?? "";
+
+  return (
+    <>
+      <div className="fields">
+        <label>Phone (optional)<input name="phone" type="tel" autoComplete="tel" /></label>
+        <label>Service (optional)
+          <select name="service" value={service} onChange={event => setService(event.target.value)}>
+            <option value="">Choose a service</option>
+            {contactServiceOptions.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label>What do you need?
+        <textarea
+          name="message"
+          rows={5}
+          required
+          value={message}
+          onChange={event => setDrafts({ ...drafts, [service]: event.target.value })}
+        />
+      </label>
+    </>
+  );
+}
+
+function QuoteService() {
+  const requested = useSearchParams().get("service");
+  const service = contactServiceOptions.find(option => option.value === requested);
+  return <InquiryFields key={service?.value} initialService={service?.value} />;
+}
+
+export default function ContactSection() {
+  const formRef = useRef(null);
+  useEffect(() => {
+    const form = formRef.current;
+    const phone = window.matchMedia("(max-width: 850px)");
+    function keepFieldsClear() {
+      const rect = form.getBoundingClientRect();
+      form.toggleAttribute("data-clear-corners", phone.matches &&
+        rect.top < window.innerHeight && rect.bottom > window.innerHeight - 100);
+    }
+    keepFieldsClear();
+    window.addEventListener("scroll", keepFieldsClear, { passive: true });
+    window.addEventListener("resize", keepFieldsClear);
+    const observer = new ResizeObserver(keepFieldsClear);
+    observer.observe(form);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", keepFieldsClear);
+      window.removeEventListener("resize", keepFieldsClear);
+    };
+  }, []);
   const [status, setStatus] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [resetCount, setResetCount] = useState(0);
+  const sending = status === "sending";
 
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  function handleInput(event) {
+    event.currentTarget.elements.namedItem("message").setCustomValidity("");
+    if (!sending) setStatus(null);
+  }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setStatus(null);
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (sending || !validateInquiry(form)) return;
+    const values = Object.fromEntries(new FormData(form));
+    setStatus("sending");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...values,
           access_key: company.web3formsKey,
-          name: `${form.firstName} ${form.lastName}`,
-          email: form.email,
-          phone: form.phone,
-          service: form.service,
-          message: form.message,
-          subject: `New Contact Form Submission from ${form.firstName} ${form.lastName}`,
-          from_name: `${form.firstName} ${form.lastName}`,
-          replyto: form.email,
+          subject: `Website inquiry from ${values.name}`,
+          from_name: values.name,
+          replyto: values.email,
         }),
       });
-
       const result = await response.json();
-      if (result.success) {
-        setStatus("success");
-        setForm({ firstName: "", lastName: "", email: "", phone: "", service: "", message: "" });
-      } else {
+      if (!response.ok || !result.success) {
         setStatus("error");
+        return;
       }
+      form.reset();
+      setResetCount(count => count + 1);
+      setStatus("success");
     } catch {
       setStatus("error");
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+  }
 
   return (
-    <>
-      <section className="relative overflow-hidden bg-[var(--bg-inverse)]">
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="relative aspect-[21/9] min-h-[200px] w-full"
-        >
-          <Image src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" alt="FixNCode Innovations workspace" fill className="object-cover opacity-50" sizes="100vw" />
-          <div className="absolute inset-0 bg-[var(--bg-inverse)]/60" />
-        </motion.div>
-      </section>
-
-      <section id="contact" className="section-padding overflow-hidden">
-        <div className="container-main">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="eyebrow">Get in touch</p>
-              <h2 className="section-heading">Contact us</h2>
-              <p className="mt-4 text-[var(--text-secondary)]">
-                Ready to start your next project? We&apos;d love to hear from you. Expect a response within one business day.
-              </p>
-
-              <div className="mt-8 space-y-5">
-                {[
-                  { label: "Phone", value: company.phone, href: `tel:${company.phone}` },
-                  { label: "Email", value: company.email, href: `mailto:${company.email}` },
-                  { label: "Location", value: company.location },
-                  { label: "Business hours", value: `${company.hours.weekdays}, ${company.hours.weekends}` },
-                ].map((item, index) => (
-                  <motion.div 
-                    key={item.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: 0.3 + index * 0.1 }}
-                  >
-                    <p className="input-label">{item.label}</p>
-                    {item.href ? (
-                      <a href={item.href} className="text-[#4f75fe] hover:underline">{item.value}</a>
-                    ) : (
-                      <p className="text-[var(--text-secondary)]">{item.value}</p>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex gap-3">
-                {[
-                  { href: company.social.linkedin, label: "LinkedIn" },
-                  { href: company.social.instagram, label: "Instagram" },
-                  { href: company.social.twitter, label: "Twitter" },
-                  { href: company.social.facebook, label: "Facebook" },
-                ].map((s, index) => (
-                  <motion.a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
-                    whileHover={{ y: -3 }}
-                    className="rounded-lg border border-[var(--border-secondary)] px-3 py-2 text-sm hover:border-[#4f75fe] hover:text-[#4f75fe] transition-colors"
-                  >
-                    {s.label}
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.form
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              onSubmit={handleSubmit}
-              className="card space-y-4 p-6 sm:p-8"
-            >
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="firstName" className="input-label">First name</label>
-                  <input id="firstName" name="firstName" value={form.firstName} onChange={handleChange} required placeholder="Your first name" className="input-field" />
-                </div>
-                <div>
-                  <label htmlFor="lastName" className="input-label">Last name</label>
-                  <input id="lastName" name="lastName" value={form.lastName} onChange={handleChange} required placeholder="Your last name" className="input-field" />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="email" className="input-label">Email</label>
-                <input id="email" name="email" type="email" value={form.email} onChange={handleChange} required placeholder="your.email@example.com" className="input-field" />
-              </div>
-              <div>
-                <label htmlFor="phone" className="input-label">Phone</label>
-                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+265-XXX-XXX-XXX" className="input-field" />
-              </div>
-              <div>
-                <label htmlFor="service" className="input-label">Service interested in</label>
-                <select id="service" name="service" value={form.service} onChange={handleChange} className="input-field">
-                  <option value="">Select a service</option>
-                  {contactServiceOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor="message" className="input-label">Message</label>
-                <textarea id="message" name="message" value={form.message} onChange={handleChange} required rows={4} placeholder="Tell us about your project..." className="input-field resize-y" />
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="submit" disabled={isSubmitting} className="btn-primary flex-1">
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </button>
-                <a href={company.social.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline flex-1 text-center">
-                  WhatsApp
-                </a>
-              </div>
-              {status === "success" && <p className="text-sm text-green-600">Message sent successfully! We&apos;ll get back to you shortly.</p>}
-              {status === "error" && <p className="text-sm text-red-600">Failed to send message. Please try again.</p>}
-            </motion.form>
+    <section className="section contact" id="contact">
+      <div className="wrap contact-layout">
+        <header className="contact-intro">
+          <div className="label">Contact</div>
+          <h1>Talk to <em>us.</em></h1>
+          <p>Tell us what you’d like to build or repair. For equipment inquiries, include the model and the fault you’ve noticed.</p>
+          <Photo id="3184465" />
+          <div className="contact-list">
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+            <a href={`tel:+${company.phoneRaw}`}>{company.phone}</a>
+            <p>Airwing, Lilongwe, Malawi</p>
+            <p>{company.hours.weekdays}</p>
+            <a href={company.social.whatsapp}>Message us on WhatsApp ↗</a>
           </div>
-        </div>
-      </section>
-    </>
+        </header>
+        <form ref={formRef} onSubmit={submit} onChange={handleInput}>
+          <fieldset disabled={sending} aria-label="Inquiry details">
+            <legend className="label">Your inquiry</legend>
+            <div className="fields">
+              <label>Name<input name="name" autoComplete="name" pattern=".*\S.*" required /></label>
+              <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+            </div>
+            <Suspense fallback={<InquiryFields />}>
+              <QuoteService key={resetCount} />
+            </Suspense>
+            <div className="inquiry-actions">
+              <button className="button" type="submit">
+                {sending ? "Sending…" : "Send inquiry ↗"}
+              </button>
+              <button className="button via-whatsapp" type="button" onClick={openWhatsApp}>
+                Send via WhatsApp
+              </button>
+            </div>
+          </fieldset>
+          <div role="status">
+            {status === "success" && "Your inquiry was sent."}
+            {status === "error" && "Your inquiry couldn’t be sent. Try again or email us directly."}
+          </div>
+        </form>
+      </div>
+    </section>
   );
-};
-
-export default ContactSection;
+}

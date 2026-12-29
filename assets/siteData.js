@@ -1,3 +1,6 @@
+const whatsappInquiry =
+  "Hi FixNCode! I'm interested in your services. What details do you need from me to prepare a quote?";
+
 export const company = {
   name: "FixNCode Innovations",
   tagline: "Innovating Digital Solutions",
@@ -16,7 +19,7 @@ export const company = {
     instagram: "https://www.instagram.com/fixncode_innovations?igsh=MjBiMnVwazhzY2l3",
     twitter: "https://twitter.com/FixNcodeMW",
     facebook: "https://www.facebook.com/fixncodeinnovations",
-    whatsapp: "https://wa.me/265993698100",
+    whatsapp: `https://wa.me/265993698100?text=${encodeURIComponent(whatsappInquiry)}`,
   },
   web3formsKey: "64afc427-a49f-4b99-81af-8887142ff7c2",
 };
@@ -115,6 +118,7 @@ export const projects = [
     status: "Completed",
     tools: ["React", "Node.js", "MongoDB", "Express", "Chart.js"],
     siteUrl: "https://www.mcssurveytool.org/",
+    screenshotOnly: true,
   },
   {
     title: "FixNCode",
@@ -124,6 +128,7 @@ export const projects = [
     status: "Completed",
     tools: ["Next.js", "React", "Tailwind CSS", "JavaScript"],
     siteUrl: "https://www.fixncodeinnovations.com",
+    localPath: "/",
   },
   {
     title: "MCS Geospatial Consultants",
@@ -133,6 +138,7 @@ export const projects = [
     status: "Completed",
     tools: ["React", "Node.js", "PostgreSQL", "GIS Tools", "Mapping APIs"],
     siteUrl: "https://mcsgscmw.online/",
+    screenshotOnly: true,
   },
   {
     title: "Mobile Banking App",
@@ -230,7 +236,22 @@ export const graphicDesignServices = [
   },
 ];
 
+export const serviceInquiries = {
+  software: "Hi FixNCode! I'd like a quote for software development. What project details should I share?",
+  hardware: "Hi FixNCode! I need hardware or IT support. What information about my device and the issue would help you estimate the cost?",
+  "survey-repairs": "Hi FixNCode! I need help with a survey instrument. Can I send the model and photos for a repair or calibration estimate?",
+  "graphic-design": "Hi FixNCode! I'd like a graphic design quote. What should I include in my design brief?",
+  automotive: "Hi FixNCode! I'm interested in NSSC Automotive services. What vehicle details do you need for a quote?",
+  "web-development": "Hi FixNCode! I'd like a quote for a website. What details do you need to estimate the cost and timeline?",
+  "mobile-apps": "Hi FixNCode! I'd like to build a mobile app. Can we discuss the features, platforms and development costs?",
+  "cloud-solutions": "Hi FixNCode! I need help with cloud hosting or migration. What details about my current setup should I share?",
+  "it-consulting": "Hi FixNCode! I'd like to arrange an IT consultation. When are you available and what are your rates?",
+  "ai-ml": "Hi FixNCode! I'd like to explore an AI or machine learning project. Can we discuss my goals and the data I'll need?",
+};
+
 export const contactServiceOptions = [
+  { value: "software", label: "Software Development" },
+  { value: "hardware", label: "Hardware & IT Support" },
   { value: "web-development", label: "Web Development" },
   { value: "mobile-apps", label: "Mobile Apps" },
   { value: "survey-repairs", label: "Survey Equipment Repairs" },

@@ -16,14 +16,14 @@ export const assets = {
    Header_1: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop",
    Header_2: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
    Header_3: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop",
-   survey_pro: "https://placehold.co/600x400?text=SurveyPro",
-   website: "https://placehold.co/600x400?text=FixNCode",
+   survey_pro,
+   website,
    Eddie: "https://placehold.co/400x400?text=Eddie",
    Sydney: "https://placehold.co/400x400?text=Sydney",
    Norbert: "https://placehold.co/400x400?text=Norbert",
    Fahad: "https://placehold.co/400x400?text=Fahad",
    chimwemwe: "https://placehold.co/400x400?text=Chimwemwe",
-   MCS: "https://placehold.co/600x400?text=MCS"
+   MCS
 }
 
 export const team=[
@@ -39,6 +39,7 @@ export const team=[
         role: "CTO/Senior Developer & Manager",
         skills:"Desktop and Mobile App Development,Software Development,Machine learning,Cyber Security,Data Scientist,Cloud Engineer,JavaScript & TypeScript,Python,React Native,React & Next.js,Node.js,C,HTML, CSS, Tailwind CSS,Git & GitHub,Kotlin,AI Automations",
         image: Eddie,
+        portraitScale: 1.22,
         isAsset: true
     },
     {
@@ -46,6 +47,7 @@ export const team=[
         role: "IT Specialist",
         skills:"Cyber Security,Network Administration,Software Development,IT Support,C++",
         image: Fahad,
+        portraitScale: 1.65,
         isAsset: true
     },
     {
@@ -60,6 +62,7 @@ export const team=[
         role: "Hardware & Software Technician",
         skills:"Laptop Repair,Phone Repair,Gadget Repair,Hardware Maintenance,Software Troubleshooting,Device Diagnostics,Component Replacement,Data Recovery",
         image: chimwemwe,
+        portraitScale: 1.7,
         isAsset: true
     }
 ]
