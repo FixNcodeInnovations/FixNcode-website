@@ -59,11 +59,30 @@ body:has(.photo-viewer[open]) { overflow: hidden; }
 @media (min-width:761px) and (max-width:1000px) {
   .nav nav { gap: .9rem; }
   .nav nav a { font-size: .875rem; }
+  .masthead .company-logo img { width: clamp(10rem, 21vw, 12rem); }
+  .repair-hero .hero-grid { min-height: auto; padding-block: 2.5rem; }
   .repair-hero h1 { font-size: 5.45vw; }
   .repair-hero .actions { align-items: start; flex-direction: column; gap: .3rem; }
-  .workshop figcaption div { font-size: .9rem; }
+  .workshop figcaption div { font-size: .9rem; min-height: 3.75rem; align-content: center; }
+  .contact-intro .editorial-photo { aspect-ratio: 16/10; }
   .nav-contact { padding-inline: .85rem; }
-  .footer-inner { flex-wrap: wrap; }
+  .mastfoot .footer-inner { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2rem; }
+  .mastfoot .company-logo { justify-self: start; }
+  .mastfoot nav { flex-wrap: wrap; gap: .75rem; }
+}
+@media (min-width:761px) and (max-width:1180px) {
+  .visit-band a[href^="tel"] { display: inline-flex; align-items: center; min-height: 44px; }
+  .prices dd { white-space: nowrap; }
+  .workshop-image span { padding-block: .8rem; }
+  .workshop figcaption { gap: .75rem; }
+  .workshop figcaption button { width: 48px; height: 48px; }
+  .office small { text-wrap: pretty; }
+}
+@media (min-width:761px) and (max-width:900px) {
+  .repair-hero .hero-grid, .visit-band .wrap, .prices { width: calc(100% - 2 * clamp(3rem, 100vw - 802px, 4.5rem)); }
+  .workshop-image { aspect-ratio: 1; }
+  .workshop-image img { object-position: 68% 50%; }
+  .mastfoot .footer-inner { padding-bottom: 5rem; }
 }
 @media (max-width:760px) {
   .company-logo img { width: min(43vw, 11rem); max-width: 100%; }
