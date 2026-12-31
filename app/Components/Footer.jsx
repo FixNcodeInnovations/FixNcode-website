@@ -8,6 +8,7 @@ export default function Footer() {
       <div className="wrap footer-inner">
         <div><Brand /><Office /></div>
         <nav aria-label="Social links">
+          <a href="/fnc-levelling/privacy">FNC Levelling privacy</a>
           <a href={company.social.linkedin}>LinkedIn</a>
           <a href={company.social.instagram}>Instagram</a>
           <a href={company.social.facebook}>Facebook</a>
